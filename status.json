@@ -1,10 +1,10 @@
 {
  "source": "https://weggis.info.geoprevent.com/",
  "first_poll": "2026-10-26T06:19:16+01:00",
- "last_poll": "2026-12-15T19:55:00+01:00",
- "last_ok": "2026-12-15T19:55:00+01:00",
- "polls_ok": 15839,
- "polls_total": 15840,
+ "last_poll": "2026-12-15T20:00:00+01:00",
+ "last_ok": "2026-12-15T20:00:00+01:00",
+ "polls_ok": 15840,
+ "polls_total": 15841,
  "current": {
   "ampel_color": "#FFB300",
   "ampel_text": "Strasse offen",
@@ -723,7 +723,7 @@
   ],
   [
    "2026-11-25T20:23:36+01:00",
-   "2026-12-15T19:55:00+01:00"
+   "2026-12-15T20:00:00+01:00"
   ]
  ],
  "errors": [
