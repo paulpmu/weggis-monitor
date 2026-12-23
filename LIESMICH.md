@@ -15,7 +15,8 @@ GitHub Actions (alle 5 Min.)   ──►  Zweig "data": status.json  ──►  
   (nur Python-Standardbibliothek).
 - `.github/workflows/collect.yml` – jeder Lauf fragt ca. 55 Minuten lang alle
   5 Minuten ab und startet am Ende selbst den nächsten Lauf (ein stündlicher
-  Zeitplan dient als Reserve). Die Daten landen im Zweig `data`.
+  Zeitplan dient als Reserve). Der Start wird bei Fehlern bis zu 5-mal versucht.
+  Die Daten landen im Zweig `data`.
 - `docs/` – die Web-App (eine HTML-Datei, keine externen Abhängigkeiten).
   Auf GitHub Pages findet sie die Daten automatisch.
 
@@ -49,6 +50,9 @@ Die App startet dann im Vollbild mit eigenem Symbol.
 - Das Dashboard zeigt nur den Zeitraum ab Beginn der Aufzeichnung (erste Abfrage).
   Innerhalb dieses Zeitraums wird der Beginn eines Zustands aus der «Seit …»-Angabe
   der Webseite übernommen.
+- Geoprevent setzt die «Seit …»-Angabe nachts auch ohne Zustandswechsel neu. Bleibt der
+  Zustand gleich, zählt er deshalb als ein einziger Abschnitt (eine Sperrung). Eine
+  Unterbrechung, die ganz zwischen zwei Abfragen liegt, wird nicht erfasst.
 - Ändert Geoprevent den Aufbau der Webseite, erscheinen Fehler unter
   «Datenerfassung» und das Programm muss angepasst werden.
 - Die Rohdaten liegen in `status.json` im Zweig `data` (JSON).

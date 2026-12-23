@@ -149,19 +149,19 @@ def add_segment(segments, key, now, since, prev_ok, extra):
 
     Startzeit eines Abschnitts: 'Seit'-Angabe der Webseite, aber nie vor der
     letzten Abfrage, die noch den vorherigen Zustand zeigte ('floor').
-    Gleicher Zustand mit einer 'Seit'-Angabe nach der letzten Abfrage bedeutet,
-    dass der Zustand zwischenzeitlich unterbrochen war -> neuer Abschnitt."""
+    Bei gleichem Zustand laeuft der Abschnitt weiter, auch wenn die Webseite eine
+    neuere 'Seit'-Angabe zeigt: Sie setzt diese auch ohne Zustandswechsel neu
+    (z. B. jede Nacht um 22:01, 01:00 und 06:00)."""
     cur = segments[-1] if segments else None
     floor = datetime.fromisoformat(prev_ok) if prev_ok and cur else None
     since = since if since and since <= now else None
     if cur and cur["key"] == key:
-        if not (since and floor and since > floor):
-            # Beginn des laufenden Abschnitts anhand der Webseite praezisieren
-            cur_floor = cur.get("floor")
-            if since and since < datetime.fromisoformat(cur["start"]) and \
-                    (cur_floor is None or since >= datetime.fromisoformat(cur_floor)):
-                cur["start"] = iso(since)
-            return
+        # Beginn des laufenden Abschnitts anhand der Webseite praezisieren
+        cur_floor = cur.get("floor")
+        if since and since < datetime.fromisoformat(cur["start"]) and \
+                (cur_floor is None or since >= datetime.fromisoformat(cur_floor)):
+            cur["start"] = iso(since)
+        return
     start = max(since or now, floor) if floor else (since or now)
     segments.append({"key": key, "start": iso(start),
                      "floor": iso(floor) if floor else None, **extra})

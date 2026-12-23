@@ -194,8 +194,6 @@ const isClosed = s => /gesperrt|geschlossen/i.test(s.text || '') || (isRed(s.col
 
 // Datenquelle: auf GitHub Pages automatisch der Zweig "data" desselben Repos
 function dataUrl() {
-  const q = new URLSearchParams(location.search).get('data');
-  if (q) return q;
   const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
   if (m) {
     const repo = location.pathname.split('/').filter(Boolean)[0] || `${m[1]}.github.io`;
@@ -224,6 +222,13 @@ async function load() {
   }
 }
 
+// Farben werden ins HTML eingesetzt: nur Hex-Werte zulassen
+const safeColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : css('--track');
+
+// Aufeinanderfolgende Abschnitte mit gleichem Zustand sind ein einziger: Die Webseite
+// setzt ihre 'Seit'-Angabe auch ohne Zustandswechsel neu (z. B. jede Nacht um 22:01)
+const mergeSame = list => list.filter((s, i) => !i || s.key !== list[i - 1].key);
+
 function prepare(d) {
   const end = P(d.last_ok || d.last_poll);
   // Nichts vor Beginn der Aufzeichnung anzeigen: Abschnitte, die frueher begonnen haben, starten hier
@@ -232,7 +237,9 @@ function prepare(d) {
     const st = P(s.start), e = i < list.length - 1 ? P(list[i + 1].start) : end;
     return {...s, s: st < t0 ? t0 : st, e: e < t0 ? t0 : e, clipped: st < t0};
   }).filter(x => x.e > x.s || x === list.at(-1));
-  return {...d, A: withEnd(d.ampel || []), S: withEnd(d.stufe || []), end,
+  const ampel = mergeSame(d.ampel || []).map(s => ({...s, color: safeColor(s.color)}));
+  const current = d.current && {...d.current, ampel_color: safeColor(d.current.ampel_color)};
+  return {...d, current, A: withEnd(ampel), S: withEnd(mergeSame(d.stufe || [])), end,
           C: (d.coverage || []).map(([a, b]) => [P(a), P(b)])};
 }
 
