@@ -1,10 +1,10 @@
 {
  "source": "https://weggis.info.geoprevent.com/",
  "first_poll": "2026-10-26T06:19:16+01:00",
- "last_poll": "2026-12-26T01:50:00+01:00",
- "last_ok": "2026-12-26T01:50:00+01:00",
- "polls_ok": 18998,
- "polls_total": 18999,
+ "last_poll": "2026-12-26T01:50:13+01:00",
+ "last_ok": "2026-12-26T01:50:13+01:00",
+ "polls_ok": 18999,
+ "polls_total": 19000,
  "current": {
   "ampel_color": "#D12B2B",
   "ampel_text": "Strasse gesperrt",
@@ -874,7 +874,7 @@
   ],
   [
    "2026-12-25T17:39:59+01:00",
-   "2026-12-26T01:50:00+01:00"
+   "2026-12-26T01:50:13+01:00"
   ]
  ],
  "errors": [
